@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pesquisa Salarial da Indústria</title>
+    <style>
+        body { font-family: Arial, sans-serif; background-color: #f4f7f6; padding: 20px; }
+        .container { max-width: 600px; background: white; padding: 30px; margin: auto; border-radius: 8px; box-shadow: 0 4px 8px rgba(0,0,0,0.1); }
+        h2 { color: #333; text-align: center; }
+        .form-group { margin-bottom: 20px; }
+        label { font-weight: bold; display: block; margin-bottom: 5px; color: #555; }
+        input[type="text"], input[type="email"], input[type="number"], select { width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 4px; box-sizing: border-box; }
+        
+        /* Ajuste para a lista de checkboxes ficar na vertical como no print */
+        .checkbox-group label { font-weight: normal; display: flex; align-items: center; margin-bottom: 10px; cursor: pointer; }
+        .checkbox-group input[type="checkbox"] { margin-right: 10px; width: auto; transform: scale(1.2); }
+        .radio-group label { font-weight: normal; display: inline-block; margin-right: 15px; }
+        
+        .salarios { display: flex; gap: 10px; }
+        .salarios div { flex: 1; }
+        button { width: 100%; padding: 12px; background-color: #007bff; color: white; border: none; border-radius: 4px; font-size: 16px; cursor: pointer; margin-top: 10px; }
+        button:hover { background-color: #0056b3; }
+        .mensagem { display: none; text-align: center; padding: 15px; background: #d4edda; color: #155724; border-radius: 4px; margin-top: 15px; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Pesquisa Salarial - 2026</h2>
+    <p style="text-align: center; color: #666; font-size: 14px;">Os dados da sua empresa serão mantidos em sigilo.</p>
+    
+    <form id="pesquisaForm">
+        <div class="form-group"><label>Cidade da Empresa:</label><input type="text" name="cidade" required></div>
+        <div class="form-group">
+            <label>Porte da Empresa:</label>
+            <select name="porte" required>
+                <option value="">Selecione...</option>
+                <option value="Micro (Até 19)">Microempresa (Até 19 funcionários)</option>
+                <option value="Pequena (20 a 99)">Pequena empresa (De 20 a 99 funcionários)</option>
+                <option value="Media (100 a 499)">Média empresa (De 100 a 499 funcionários)</option>
+                <option value="Grande (500+)">Grande empresa (500 ou mais funcionários)</option>
+            </select>
+        </div>
+        
+        <div class="form-group checkbox-group">
+            <label style="font-weight: bold; margin-bottom: 10px;">Quais benefícios a empresa oferece atualmente? (Marque as opções)</label>
+            
+            <label><input type="checkbox" name="beneficio" value="Plano de Saúde"> Plano de Saúde</label>
+            <label><input type="checkbox" name="beneficio" value="Plano Odontológico"> Plano Odontológico</label>
+            <label><input type="checkbox" name="beneficio" value="Vale Alimentação/Refeição"> Vale Alimentação/Refeição</label>
+            <label><input type="checkbox" name="beneficio" value="Auxílio Combustível/Vale Transporte"> Auxílio Combustível/Vale Transporte</label>
+            <label><input type="checkbox" name="beneficio" value="Previdência Privada"> Previdência Privada</label>
+            <label><input type="checkbox" name="beneficio" value="Participação nos Lucros e Resultados (PLR)"> Participação nos Lucros e Resultados (PLR)</label>
+            <label><input type="checkbox" name="beneficio" value="Gympass/Academia"> Gympass/Academia</label>
+            <label><input type="checkbox" name="beneficio" value="Auxílio Educação/Cursos"> Auxílio Educação/Cursos</label>
+            <label><input type="checkbox" name="beneficio" value="Nenhum dos anteriores"> Nenhum dos anteriores</label>
+            
+            <label style="display: flex; align-items: center; gap: 10px; margin-top: 5px;">
+                <input type="checkbox" id="checkOutros" value="Outros"> Outros:
+                <input type="text" id="textoOutros" placeholder="Digite outros benefícios..." style="flex: 1; padding: 8px; font-size: 14px;">
+            </label>
+        </div>
+
+        <hr>
+
+        <p><strong>Salários (R$):</strong> Deixe em branco se não houver o cargo.</p>
+        
+        <div class="form-group salarios">
+            <div><label>Soldador - Inicial:</label><input type="number" name="soldador_min"></div>
+            <div><label>Soldador - Teto:</label><input type="number" name="soldador_max"></div>
+        </div>
+        <div class="form-group salarios">
+            <div><label>Caldeireiro - Inicial:</label><input type="number" name="caldeireiro_min"></div>
+            <div><label>Caldeireiro - Teto:</label><input type="number" name="caldeireiro_max"></div>
+        </div>
+        <div class="form-group salarios">
+            <div><label>Pintor Industrial - Inicial:</label><input type="number" name="pintor_min"></div>
+            <div><label>Pintor Industrial - Teto:</label><input type="number" name="pintor_max"></div>
+        </div>
+        <div class="form-group salarios">
+            <div><label>Usinagem - Inicial:</label><input type="number" name="usinagem_min"></div>
+            <div><label>Usinagem - Teto:</label><input type="number" name="usinagem_max"></div>
+        </div>
+        <div class="form-group salarios">
+            <div><label>CNC - Inicial:</label><input type="number" name="cnc_min"></div>
+            <div><label>CNC - Teto:</label><input type="number" name="cnc_max"></div>
+        </div>
+
+        <hr>
+
+        <div class="form-group radio-group">
+            <label style="font-weight: bold; display: block; margin-bottom: 10px;">Gostaria de receber o resultado da pesquisa?</label>
+            <label><input type="radio" name="quer_resultado" value="Sim" required> Sim</label>
+            <label><input type="radio" name="quer_resultado" value="Não"> Não</label>
+        </div>
+        <div class="form-group"><label>E-mail para envio (opcional):</label><input type="email" name="email"></div>
+
+        <button type="submit" id="btnEnviar">Enviar Pesquisa</button>
+        <div id="msgSucesso" class="mensagem">Obrigado! Suas respostas foram enviadas com sucesso.</div>
+<div style="margin-top: 30px; padding-top: 15px; border-top: 1px solid #eee; text-align: center; font-size: 13px; color: #777;">
+            <p style="margin: 0 0 5px 0;">Pesquisa desenvolvida por <strong>Lorena Lins</strong>.</p>
+            <p style="margin: 0;">Dúvidas ou sugestões? Entre em contato pelo e-mail: <br> 
+            <a href="mailto:lorena.lins@superior-ind.com" style="color: #007bff; text-decoration: none;">lorena.lins@superior-ind.com</a></p>
+        </div>
+    </form>
+</div>
+
+<script>
+    document.getElementById('pesquisaForm').addEventListener('submit', function(e) {
+        e.preventDefault(); 
+        
+        var btn = document.getElementById('btnEnviar');
+        btn.innerText = 'Enviando...';
+        btn.disabled = true;
+
+        var formData = new FormData(this);
+        var data = new URLSearchParams();
+        
+        for (const pair of formData) {
+            if (pair[0] !== 'beneficio') {
+                data.append(pair[0], pair[1]);
+            }
+        }
+        
+        // Pega todos os benefícios marcados (exceto o checkbox de 'Outros' que tratamos abaixo)
+        var beneficiosChecked = Array.from(document.querySelectorAll('input[name="beneficio"]:checked')).map(cb => cb.value);
+        
+        // Trata a opção "Outros"
+        var checkOutros = document.getElementById('checkOutros');
+        var textoOutros = document.getElementById('textoOutros').value.trim();
+        
+        if (checkOutros.checked) {
+            if (textoOutros !== "") {
+                beneficiosChecked.push(textoOutros); // Adiciona o que a pessoa digitou
+            } else {
+                beneficiosChecked.push("Outros"); // Se ela marcou mas não digitou nada
+            }
+        }
+
+        data.append('beneficios', beneficiosChecked.join(', '));
+
+        // URL DO SEU APPS SCRIPT AQUI ABAIXO:
+        var url = 'https://script.google.com/macros/s/AKfycbw7giceW5DTFcpEZw2jQEtXhOa09tPDDEcqjvZCf17GFmXBDtL0luB_SEFYlAPIgGpd/exec'; 
+
+        fetch(url, { method: 'POST', body: data })
+            .then(response => {
+                document.getElementById('pesquisaForm').reset();
+                btn.style.display = 'none';
+                document.getElementById('msgSucesso').style.display = 'block';
+            })
+            .catch(error => {
+                alert('Ocorreu um erro ao enviar. Tente novamente.');
+                btn.innerText = 'Enviar Pesquisa';
+                btn.disabled = false;
+            });
+    });
+</script>
+
+</body>
+</html>
